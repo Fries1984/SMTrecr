@@ -1,0 +1,22 @@
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Node / Next.js
+dashboard/node_modules/
+dashboard/.next/
+dashboard/next-env.d.ts
+dashboard/npm-debug.log*
+
+# Python
+scraper/.venv/
+scraper/__pycache__/
+scraper/**/__pycache__/
+scraper/*.egg-info/
+scraper/.pytest_cache/
+scraper/.coverage
+scraper/logs/
+
+# OS
+.DS_Store

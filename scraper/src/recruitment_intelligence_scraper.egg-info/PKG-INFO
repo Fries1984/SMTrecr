@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: recruitment-intelligence-scraper
+Version: 0.1.0
+Summary: Scrapers and classification pipeline for the SMT Netherlands Recruitment Intelligence Platform
+Requires-Python: >=3.12
