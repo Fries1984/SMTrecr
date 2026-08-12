@@ -1,0 +1,39 @@
+name: Scrape vacancies
+
+on:
+  schedule:
+    # 03:00 UTC daily - well outside NL business hours, keeps the site load
+    # polite (scraper itself is also rate-limited, see SCRAPER_REQUEST_DELAY_SECONDS).
+    - cron: "0 3 * * *"
+  workflow_dispatch: {} # manual "Run workflow" button in the GitHub UI
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scraper
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: scraper/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+
+      # playwright itself is a dependency (see requirements.txt), but no
+      # registered scraper currently needs a real browser - only install
+      # the Chromium binary here if/when a JS-rendered site is added.
+
+      - name: Run scrapers
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m scraper.run --all
