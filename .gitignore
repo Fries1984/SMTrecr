@@ -14,9 +14,13 @@ scraper/.venv/
 scraper/__pycache__/
 scraper/**/__pycache__/
 scraper/*.egg-info/
+scraper/src/*.egg-info/
 scraper/.pytest_cache/
 scraper/.coverage
 scraper/logs/
+
+# Supabase CLI local state
+supabase/.temp/
 
 # OS
 .DS_Store
